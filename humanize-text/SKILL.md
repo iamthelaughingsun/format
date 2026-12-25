@@ -1,6 +1,6 @@
 ---
 name: humanize-text
-description: "Use when editing prose to remove AI-writing tells: three layers (lexicon, rhythm, voice), RU/EN blacklists, fact-lock."
+description: "Use when editing prose to remove AI-writing tells — «очеловечь», «убери AI», перепиши голосом, перевод EN→RU, lint-режим: three layers (lexicon, rhythm, voice), RU/EN/DE/ZH blacklists, fact-lock."
 metadata:
   hermes:
     category: format
@@ -60,12 +60,18 @@ perplexity + burstiness + стилометрию (`references/detection-mechanic
 RU/EN — полная глубина; ZH/DE — свои файлы; остальные — общие механики.
 Не пересказ вместо редактуры: меняется форма, не смысл.
 
-## Глубина
+## Когда что читать
 
-- `references/workflow.md` — входная точка: триггеры, слои, workflow, lint, индекс.
-- `references/detector-calibration.md` — замеры детекторов и честные пределы.
-- `references/audit-techniques.md`, `-false-positives.md`, `-positive-craft.md` — верификация.
-- `references/before-after-library.md` — примеры до/после.
-- `references/russian-editorial.md` — русская редакторская норма: типографика, числа/даты, имена, сокращения, списки, цитаты/библиография, чеклист прохода.
-- `references/ru-humanizer-variants.md` — дополнения от RU-хуманайзеров к маркерам и заменам.
+База: `references/workflow.md` (входная точка: триггеры, слои, lint, индекс).
+
+- Лексика → `word-blacklist-ru.md`, `word-blacklist-en.md`, `word-blacklist-de.md`, `word-blacklist-zh.md` (+ `zh-mechanical-detector.md`), `ru-humanizer-variants.md`.
+- Синтаксис и ритм → `sentence-patterns.md`, `rhythm-burstiness.md`.
+- Голос → `voice-and-soul.md`, `voice-profile.md`.
+- Верификация → `audit-techniques.md`, `false-positives.md`,
+  `positive-craft.md`, `detector-calibration.md`, `detection-mechanics.md`.
+- Русская норма → `technical-russian.md`, `russian-editorial.md`.
+- Примеры → `before-after-library.md`, `genre-calibration.md`,
+  `register-conventions.md`, `literary-logic-editing.md`,
+  `statistical-tells.md`, `human-perception.md`, `llm-fingerprints.md`,
+  `source-fabrication.md`, `chatbot-copypaste-artifacts.md`.
 - `scripts/gigacheck.sh` — прогон GigaCheck по файлу.

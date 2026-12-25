@@ -1,6 +1,6 @@
 ---
 name: backend-review
-description: "Use when reviewing a backend diff or PR: evidence-gated findings, severity, security/privacy check, PR loop."
+description: "Use when reviewing a backend diff or PR, or auditing backend security and code quality: evidence-gated findings with file:line, BLOCK/WARN/INFO, security/privacy pass, PR comment loop. Even if the user only says «посмотри дифф». "
 metadata:
   hermes:
     category: format
@@ -72,33 +72,21 @@ security-категорий (CWE) и 10 privacy (GDPR) с suppression-прави
 XSS, SSRF, auth bypass/IDOR, десериализация, crypto misuse, гонки, PII в
 логах, retention, re-identification.
 
-## Глубина
+## Когда что читать
 
-- `references/process.md` — фазы, гейты, полнота, severity, фидбэк.
-- `references/mechanical-checks.md` — secrets/SAST/OSV/линтеры до ручного чтения.
-- `references/verification.md` — anti-confabulation, верификация по типам issue, калибровка.
-- `references/security-review.md` — 30 категорий, trust boundaries, 7 suppression-правил.
-- `references/pr-loop.md` — треды + CI → фиксы → push → ответ в каждом треде.
-- `references/code-slop.md` — вкусовой аудит AI-кода: narration-комментарии, generic-имена, оверинжиниринг, defensive overdose, test slop, стилевые отпечатки (CLEAN/SUSPICIOUS/INFLATED/CRITICAL).
-- `references/technical-debt.md` — аудит долга по 10 категориям + ranked ledger (effort × impact, P0–P3).
-- `references/test-slop.md` — прореживание раздутого тест-сьюта: evidence ladder, mutation-gate, ledger KEEP/MERGE/STRENGTHEN/DELETE.
-- `references/lean-review.md` — ревью изменения с порядком correct→safe→load→tested→fast→lean, проверка вызывающих/тестов, группы Must/Should/Nice.
-- `references/repo-audit.md` — аудит всего репозитория: карта, 6 категорий, ≤20 находок с file:line и fix, Verdict/Lean/Not checked.
-- `references/shortcut-debt.md` — ledger `shortcut:`/`ponytail:` комментариев (grep, ceiling/upgrade, тег no-trigger).
-- `references/security-diff-pass.md` — security-проход по диффу: 3 прохода (YAGNI-код, новые зависимости, ≤3 находки), слои Layer 4→0, kill-chain Stage 1–4, kind, break-risk + validation caveat.
-- `references/audit-checklists.md` — чеклисты аудитов (khasky): архитектура, БД, зависимости, перф, приватность, test-gap, a11y, SEO/landing, leaks, claims, slop, code-standards, error/logging, doc-style, root-cause, regression-sweep, plan-simplify, git.
-- `references/security-tooling.md` — Semgrep (правила/создание/CI), CodeQL, SARIF, variant-analysis, supply-chain-risk-auditor, threat-model, insecure-defaults, sharp-edges, vuln-report, differential-review, fp-check.
-- `references/security-audit-catalog.md` — аудиторские чеклисты по областям: API/бизнес-логика/OWASP, CI-CD/supply-chain/secrets, cloud/container/IAM, код (native-review, variant-analysis, fuzzing), приватность/PCI/HIPAA/CSF, threat-model, triage/incident, recon/pentest.
-- `references/llm-security.md` — LLM/RAG/MCP-безопасность: indirect prompt injection, guardrails, poisoning, vector/embedding-слабости, MCP tool poisoning/rug-pull, model extraction, rate limiting.
-- `references/review-playbooks.md` — плейбуки ревью: роли/панели, multi-pass, чеклисты по категориям, тон комментариев, PR-кит, follow-up.
-- `references/security-audit.md` — полный аудит безопасности проекта + триаж находок (доказать/опровергнуть/переоценить, self-contained отчёт).
+База: `references/process.md`, `references/mechanical-checks.md`,
+`references/verification.md`, `references/lean-review.md`.
+
+- Безопасность → `security-review.md` (30 категорий, trust boundaries),
+  `security-diff-pass.md` (3 прохода по диффу, kill-chain), `security-audit.md`
+  (полный аудит + триаж), `security-audit-catalog.md` (чеклисты по областям),
+  `llm-security.md` (LLM/RAG/MCP), `security-tooling.md` (Semgrep, CodeQL,
+  SARIF, variant-analysis).
+- AI-код и долг → `code-slop.md`, `technical-debt.md`, `test-slop.md`.
+- Аудиты и чистка → `repo-audit.md` (весь репозиторий), `audit-checklists.md`
+  (чеклисты по темам), `shortcut-debt.md` (ledger `shortcut:`).
+- Процесс ревью и PR → `pr-loop.md`, `review-playbooks.md` (роли, multi-pass,
+  тон комментариев), `references/impulse/review/` (ai-bug-patterns-be/fe,
+  api-misuse-resistance, intent-reconstruction, review-process, tags).
 
 Бэкенд-правила кода — скилл `backend`; фронтенд — `frontend-review`.
-
-## impulse-ревью (`references/impulse/review/`)
-
-- `SKILL.md` — ревью диффа по правилам impulse: доменный auto-detect, теги, вердикт, два доп. прохода.
-- `references/ai-bug-patterns-be.md`, `ai-bug-patterns-fe.md` — AI-типичные баги.
-- `references/api-misuse-resistance.md` — устойчивость API к неправильному использованию.
-- `references/intent-reconstruction.md` — восстановление намерения автора.
-- `references/review-process.md`, `references/tags.md`.

@@ -1,6 +1,6 @@
 ---
 name: format
-description: "Always-on engineering spine: anti-overengineering ladder, verification, and routing to backend, frontend, backend-review, frontend-review, humanize-text, documentation."
+description: "Always-on engineering spine: YAGNI ladder, smallest correct diff, proof over claims, and routing to backend, frontend, backend-review, frontend-review, humanize-text, documentation. Load before any coding, review, docs or editing task, even if the user names no skill."
 metadata:
   hermes:
     category: format
@@ -15,15 +15,15 @@ metadata:
 
 # format
 
-Всегда включённый мета-скилл. Задаёт общие правила работы и направляет к
-одному из шести рабочих скиллов сьюты.
+Всегда включённый мета-скилл. Ось — **YAGNI**: лучший код тот, которого не
+написано. Правила ниже действуют в любом скилле и без явного вызова.
 
 ## Карта скиллов
 
 | Ситуация | Скилл |
 |---|---|
-| Пишу/меняю серверный код, миграцию, воркер, запрос | `backend` |
-| Пишу/меняю UI: компонент, страницу, форму, вёрстку | `frontend` |
+| Пишу/меняю серверный код, миграцию, воркер, запрос, деплой-конфиг | `backend` |
+| Пишу/меняю UI: компонент, страницу, форму, вёрстку, мобильный экран | `frontend` |
 | Ревью бэкенд-диффа/PR | `backend-review` |
 | Ревью фронтенд-диффа/PR | `frontend-review` |
 | Редактура текста, убрать AI-tells, переписать голосом | `humanize-text` |
@@ -31,17 +31,17 @@ metadata:
 
 ## Всегда-включённые правила
 
-Применяются в любом скилле и без явного вызова:
-
-1. **Лестница лени.** Остановиться на первой ступени, которая решает задачу:
-   не добавлять → переиспользовать → stdlib → платформа → одна зависимость →
-   минимальная функция → абстракция после второй реализации.
-2. **Минимальный дифф.** Правка в существующем месте лучше нового слоя. Не
-   менять файлы вне scope.
+1. **YAGNI-лестница.** Остановиться на первой ступени, которая решает задачу:
+   не добавлять → переиспользовать своё → stdlib → примитива платформы →
+   одна установленная зависимость → одна строка → минимальный код →
+   абстракция только после второй реальной реализации.
+2. **Минимальный полный дифф.** Правка в существующем месте лучше нового слоя.
+   Ленивым быть к решению, не к самому изменению: доделать вызывающих, тесты
+   и фикстуры, которые правка ломает.
 3. **Ничего не упрощать из:** валидация на trust boundary, обработка ошибок
    против потери данных, безопасность/авторизация, таймауты/отмена/закрытие
    ресурсов, явные требования, тесты на исправленный дефект.
-4. **Ceiling marker.** Сознательное упрощение с пределом — пометить:
+4. **Ceiling marker.** Сознательное упрощение с пределом — пометить рядом:
    `// format: <ограничение>, <условие перехода>`.
 5. **Доказательство вместо claim.** `works`/`passes`/`done` — только с
    фактическим выводом. Не удалось проверить — сказать прямо.
@@ -53,33 +53,34 @@ metadata:
 ## Технологические профили
 
 - Backend: Go, Rust, async-only Python (3.15); Node.js только для сквозного TS.
-- Frontend: React, Vue, Nuxt.
-- Mobile: Kotlin Multiplatform, React Native, Flutter, затем нативный код.
+- Frontend: React, Vue, Nuxt; мобильное — SwiftUI, Kotlin/Compose, React Native, Flutter.
 - UI: существующие UI-kits и импорт из Figma; не handcrafted-компоненты по умолчанию.
 
 ## Структура скиллсета
 
-| Путь | Что внутри |
-|---|---|
-| `backend/` | SKILL.md + `references/`: engineering-rules, backend-go, backend-python, backend-rust |
-| `frontend/` | SKILL.md + `references/frontend-rules.md` |
-| `backend-review/` | SKILL.md + `references/`: process, mechanical-checks, verification, security-review, pr-loop |
-| `frontend-review/` | SKILL.md + `references/`: process, mechanical-checks, verification, frontend-rules, security-review |
-| `humanize-text/` | SKILL.md + `references/humanizing` + `scripts/gigacheck.sh` |
-| `documentation/` | SKILL.md + `references/docs.md` |
+```text
+SKILL.md            # этот мета-скилл
+backend/            # SKILL.md + references/ (+ references/impulse/*)
+frontend/           # SKILL.md + references/ (+ references/mobile/*, references/impulse/*)
+backend-review/     # SKILL.md + references/ (+ references/impulse/review/*)
+frontend-review/    # SKILL.md + references/
+humanize-text/      # SKILL.md + references/ + scripts/gigacheck.sh
+documentation/      # SKILL.md + references/ (+ references/impulse/*)
+references/         # hardening.md — правила написания скиллов
+```
 
 Корень — только эти шесть скиллов плюс этот мета-скилл. Новые скиллы в корне не
 добавлять без отдельного решения.
 
 ## Границы
 
-- Скиллы сьюты самодостаточны; читать только нужный, не все сразу.
-- Глубина — в `references/` соответствующего скилла; SKILL.md — всегда-включённые
-  правила, references — topic depth.
+- Скиллы сьюты самодостаточны; читать нужный, а не все сразу.
+- Глубина — в `references/`; SKILL.md — всегда-включённые правила и gotchas.
 - Ревью-скиллы не переписывают код за автора и не заменяют аудит
   корректности/безопасности/перформанса.
 
 ## Правило пополнения
 
-Правила добавляются инкрементально из одного канонического источника; при
-влиянии на билд/ревью — обновить соответствующий скилл.
+Вливание — из одного канонического источника; после каждого вливания обязателен
+харденинг по `references/hardening.md` (лимиты SKILL.md, описания-триггеры,
+индексы references по ситуациям, gotchas, YAGNI-спайн).

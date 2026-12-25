@@ -1,6 +1,6 @@
 ---
 name: documentation
-description: "Use when writing or updating docs, README, API/CLI docs, docstrings, changelog, PR descriptions: accurate, runnable, plain language."
+description: "Use when writing or updating docs — README, setup guide, architecture note, API/CLI docs, docstring, comment, changelog, PR description: accurate, runnable, plain language, no invented features."
 metadata:
   hermes:
     category: format
@@ -61,21 +61,15 @@ metadata:
 - Нет маркетинговых слов, воды, чат-фраз и выдуманных фич?
 - Формат и тон соответствуют докам проекта?
 
-## Глубина
+## Когда что читать
 
-- `references/docs.md` — полные правила точности, стиля и примеры (источник:
-  Ganesh-Dark ai-coding-agent-skills, proper-code-and-docs).
-- `references/releases.md` — semver, манифесты/листинги, changelog, проверки
-  перед релизом (источник: microsoft/postgres-skills, update-plugin-release).
-- `references/dev-workflows.md` — brainstorming→план→исполнение, subagent-driven dev, TDD, systematic-debugging, verification-before-completion, приём/запрос ревью, worktrees, parallel agents, writing-skills, session-handoff, requirements-clarity.
-- `references/docs-toolkit.md` — README, C4-диаграммы, mermaid/drawio/excalidraw, openapi→TS, schema-designer, naming-analyzer, web→markdown, marp, obsidian-правила.
-- `references/anthropic-tooling.md` — doc-coauthoring, skill-creator (структура скилла), mcp-builder, webapp-testing (Playwright), claude-api.
-- `references/git-workflow.md` — Conventional Commits, атомарные коммиты, ветки, PR, история.
-- `references/prd.md` — PRD: 6-шаговый workflow, 12 секций, измеримые критерии, out-of-scope.
-- `references/project-docs.md` — структура docs/, имена, essential files, гигиена/AI-slop, ledger чистки, lifecycle/ADR.
+База: `references/docs.md`, `references/project-docs.md`.
 
-## impulse-справочники (`references/impulse/`)
-
-- `references/impulse/project-management/` — spec-driven (спек вместо спринтов), `adr`, `playbooks`, `templates`, `review`, `conventions`, `self-reference`.
-- `references/impulse/wiki/` — Obsidian-vault как проектная вики: structure, MOC, vault-health, bases, canvas, capture-and-atomize, cli + scripts/.
-- `references/impulse/md-generator/` — Obsidian Flavored Markdown: properties, syntax, callouts, embeds, doc-types, style.
+- Релизы и changelog → `releases.md`, `git-workflow.md`.
+- Требования и спецификации → `prd.md`.
+- Процессы разработки → `dev-workflows.md` (план→исполнение, TDD, debugging,
+  review-циклы, session-handoff).
+- Инструменты и диаграммы → `docs-toolkit.md` (README, C4, mermaid, openapi→TS,
+  naming), `anthropic-tooling.md` (skill-creator, mcp-builder, webapp-testing).
+- Проектная память (Obsidian) → `references/impulse/project-management/`,
+  `references/impulse/wiki/`, `references/impulse/md-generator/`.

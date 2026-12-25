@@ -1,6 +1,6 @@
 ---
 name: frontend-review
-description: "Use when reviewing a frontend diff or PR: UI states, a11y, AI-tell UI checks, layout and hydration risks."
+description: "Use when reviewing a frontend diff or PR: UI states, accessibility, AI-tell UI checks, layout, hydration and security risks, with file:line findings. Even if the user only says «посмотри дифф». "
 metadata:
   hermes:
     category: format
@@ -74,14 +74,15 @@ metadata:
 - Security/privacy-категории (XSS, auth bypass, PII в логах) — из общего
   ревью-протокола, см. `references/security-review.md`.
 
-## Глубина
+## Когда что читать
 
-- `references/process.md` — фазы, гейты, severity, формат finding'а.
-- `references/mechanical-checks.md` — механический слой до ручного чтения.
-- `references/verification.md` — anti-confabulation, верификация по типам issue.
-- `references/frontend-rules.md` — UI strategy, Figma contract, AI-tell checks, baseline.
-- `references/security-review.md` — security/privacy-категории (XSS, PII, auth).
-- `references/e2e-playwright.md` — локаторы по роли, storage state, web-first ассерты, формы, флаки.
-- `references/lean-review.md`, `references/repo-audit.md` — те же протоколы, что в backend-review (порядок correct→safe→load→tested→fast→lean).
+База: `references/process.md`, `references/mechanical-checks.md`,
+`references/verification.md`, `references/frontend-rules.md`.
+
+- Мобильные экраны (HIG, a11y-чеклист) → в скилле `frontend`, файл `mobile/mobile-ui.md`.
+- E2E/Playwright → `e2e-playwright.md`.
+- Треды PR и CI-цикл → `pr-loop.md`.
+- Безопасность → `security-review.md` (XSS, PII, auth).
+- Аудит всего репо → `lean-review.md`, `repo-audit.md` (из backend-review).
 
 Фронтенд-правила кода — скилл `frontend`; бэкенд — `backend-review`.

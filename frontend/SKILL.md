@@ -1,6 +1,7 @@
 ---
 name: frontend
-description: "Use when building or changing frontend UI: existing UI kit and Figma contract first, anti-AI-UI checks, full state baseline."
+description: "Use when building or changing frontend UI — component, page, form, dashboard, landing, layout from mockup, theme, animation, or mobile screen (SwiftUI, Compose, React Native, Flutter): existing UI kit and Figma contract first, anti-AI-UI checks, full state baseline."
+license: MIT
 metadata:
   hermes:
     category: format
@@ -18,12 +19,7 @@ metadata:
 Фронтенд-скилл с уклоном в unslop: интерфейс из существующей системы и
 контракта дизайна, а не набор дефолтных «AI-красивых» приёмов.
 
-## Когда включать
-
-Любая UI-работа: компонент, страница, форма, дашборд, лендинг, вёрстка по
-макету, тема, анимация. Правила ниже — всегда; глубина в `references/`.
-
-## Стратегия UI
+## Стратегия UI: YAGNI-лестница интерфейса
 
 Основной путь — существующий UI-kit или компоненты проекта. Не писать
 компоненты с нуля ради отличия: агенты получают несогласованные состояния,
@@ -73,41 +69,36 @@ fidelity, a11y, performance, correctness.
 - существующие токены и component API;
 - результат увиден рендером (скриншот/дамп), а не только код.
 
-## Глубина
+## Gotchas
 
-- `references/frontend-rules.md` — UI strategy, Figma contract, reuse, AI-tell checks, baseline.
-- `references/accessibility.md` — семантика, заголовки, фокус, клавиатура, контраст, WCAG 2.2, формы, reduced-motion, CLS.
-- `references/typescript-react.md` — типизация компонентов/хуков/событий/рефов, discriminated unions, React 19.
-- `references/react-vite.md` — Vite config, vendor-чанки, code splitting, ассеты, env, бюджет бандла.
-- `references/state-management.md` — TanStack Query (keys, mutations, optimistic, pagination) + Zustand (selectors, persist без секретов).
-- `references/tailwind.md` — mobile-first, container queries, dark mode токенами, cn (clsx+merge), v4.
-- `references/seo.md` — Core Web Vitals, meta/canonical/sitemap, JSON-LD, SPA-рендеринг.
-- `references/design-ops.md` — дизайн-системы: токены/дрейф/audit, компоненты (API-валидатор, deprecation, codemod, version-bump), governance, design-to-code-check, вкус/restraint/slop-audit, моушн-стек (framer-motion, gsap, threejs-r3f, webgl).
-- `references/ui-artifacts.md` — визуальные артефакты: одностраничные HTML, canvas, темы, бренд-гайды, web-artifacts-builder, algorithmic-art, gif.
-- `references/mobile/ios-swiftui.md` — Swift 6, SwiftUI-архитектура/лейаут/навигация/анимации, Liquid Glass, SwiftData/CoreData, CloudKit, networking, a11y, Swift Testing.
-- `references/mobile/ios-audits.md` — процедуры аудита iOS (Axiom): concurrency, memory, energy, storage, layout/nav, a11y, iap, privacy, crash/perf/test-анализ.
-- `references/mobile/ios-product.md` — App Store/ASO, монетизация, paywall/подписки, приватность и privacy manifests, аналитика, релиз/бета.
-- `references/mobile/kotlin-compose.md` — Kotlin, Android-архитектура, Jetpack Compose, производительность, футганы, тесты.
-- `references/mobile/react-native.md` — RN: архитектура, навигация, списки, анимации, perf, нативные модули, Expo/bare.
-- `references/mobile/flutter.md` — Flutter: проект, состояние, роутинг, тесты, сборка/релиз.
-- `references/mobile/mobile-ui.md` — Apple HIG-ревью и чеклисты мобильного UI/UX.
-- `references/spellbook-ui.md` — app-ui-design, figma-to-code, form-motion, react-best-practices, hooks, css-debug, motion-stack, HUD.
-- `references/unslop-extras.md` — awwwards/refactoring-ui/material-3, anti-slop чеклисты, prototype-to-figma, иконки, типографика/цвет, mobile/uni-app, UX-скиллы.
-- `references/ts-api-ecosystem.md` — API-дизайн/надёжность (idempotency, pagination, versioning, rate-limit, contract-testing), OAuth/CSRF/XSS/headers, Bun, Nuxt 4/TanStack/shadcn/zod, vitest/playwright/mutation, perf/SEO/PWA.
-- `references/design-principles-extra.md` — принципы, движения (модернизм, баухаус и др.), архетипы, brand-systems, premium-SaaS, rapid-prototyping.
-- `references/vue-nuxt.md` — Vue 3.5+/Nuxt 4/Nitro/Nuxt UI/Content/i18n/SEO, Pinia, VueUse, Reka UI, Regle, UnoCSS, Vitest, Vite.
-- `references/ts-stack.md` — NestJS, Next.js App Router, React patterns, Drizzle, better-auth, zod, shadcn-ui, tailwind-паттерны, turborepo/nx, AWS CDK/Lambda, TS-security-review.
-- `references/design-taste.md` — ремесло вкуса: шкалы/типографика, цвет, анимация, 11 стилевых пресетов, image-direction, процесс brief→craft→polish.
-- `references/ux-laws.md` — законы UX с числами: Fitts/Hick/Miller/Jakob/Тёслер/Peak-End/Zeigarnik/Doherty/serial-position, гештальт, сетки/шкалы, состояния, формы, навигация, онбординг, gesture/conversational UX.
-- `references/frontend-testing.md` — Vitest/RTL/MSW: AAA, изоляция, ассерты, фабрики, моки границ.
+- Перед новым компонентом — grep по UI-kit: дубли часто уже есть под другим
+  именем (`Sheet` vs `Drawer`).
+- Стек проекта решает: не приносить Tailwind в проект на CSS-модулях, не
+  приносить shadcn туда, где свой kit.
+- Импорт из Figma — это контракт, а не повод для «редизайна».
+- После правки проверять рендером; зелёный typecheck не доказывает вёрстку.
+
+## Когда что читать
+
+База: `references/frontend-rules.md`, `references/accessibility.md`,
+`references/ux-laws.md`.
+
+- React/TS → `typescript-react.md`, `react-vite.md`, `state-management.md`,
+  `tailwind.md`, `frontend-testing.md`, `ts-api-ecosystem.md`, `ts-stack.md`.
+- Vue/Nuxt → `vue-nuxt.md`, `tailwind.md`.
+- Дизайн, вкус, UI-система → `design-taste.md`, `design-ops.md`,
+  `design-principles-extra.md`, `ui-artifacts.md`, `spellbook-ui.md`,
+  `unslop-extras.md`, `seo.md`.
+- Мобильное → `references/mobile/`: `ios-swiftui.md`, `ios-audits.md`,
+  `ios-product.md`, `kotlin-compose.md`, `react-native.md`, `flutter.md`,
+  `mobile-ui.md`.
+- impulse-справочники → `references/impulse/frontend/` (`components`,
+  `composables`, `pinia`, `design-contract`, `registers`, `preflight`, `tokens`,
+  `typography*`, `content`, `forms`, `motion*`, `gsap-*`, `images*`,
+  `redesign`, `reference-critique`, `reference-mining`, `visual-forensics`,
+  `brand-extraction`, `brand-systems-catalog`, `interface-audit`,
+  `rendering-pwa`, `rtl-i18n-ui`, `seo-i18n`, `vocabulary`, `template-catalog`,
+  `ai-tells*`, `ai-code-smells`, `design-systems/`), `references/impulse/mobile/`,
+  `references/impulse/clone/`, `references/impulse/artifact/`.
 
 Ревью фронтенд-диффа — отдельный скилл `frontend-review`.
-
-## impulse-справочники (`references/impulse/`)
-
-Влито из impulse (оригинальные SKILL.md + references). Стек-канон: Vue 3 / Nuxt 4 / Tailwind v4.
-
-- `references/impulse/frontend/` — SKILL.md + `components`, `composables`, `pinia`, `design-contract`, `registers`, `preflight`, `tokens`, `typography`, `typography-cjk`, `content`, `forms`, `motion`, `motion-craft`, `gsap-api`, `gsap-plugins`, `images`, `image-pipeline`, `redesign`, `reference-critique`, `reference-mining`, `visual-forensics`, `brand-extraction`, `brand-systems-catalog`, `interface-audit`, `rendering-pwa`, `rtl-i18n-ui`, `seo-i18n`, `ux-laws`, `vocabulary`, `template-catalog`, `ai-tells`, `ai-tells-extended`, `ai-code-smells`, `design-systems/` (EN DESIGN.md + USAGE.md ~150 брендов, `_schema`).
-- `references/impulse/mobile/` — Flutter, RN, native (Kotlin/Swift), KMP, app-store, apk-security-review, hardening-mobile, audits, flutter-games.
-- `references/impulse/clone/` — клонирование сайтов: assessment, design-dna, effect-extraction, static-mirror, legal, self-reference + scripts/.
-- `references/impulse/artifact/` — single-file HTML артефакты: genres, palette, dark-mode, animated-connectors, export-toolbar, gallery, handoff, pan-zoom.
