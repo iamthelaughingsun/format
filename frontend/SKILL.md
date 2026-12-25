@@ -84,6 +84,13 @@ fidelity, a11y, performance, correctness.
 - `references/seo.md` — Core Web Vitals, meta/canonical/sitemap, JSON-LD, SPA-рендеринг.
 - `references/design-ops.md` — дизайн-системы: токены/дрейф/audit, компоненты (API-валидатор, deprecation, codemod, version-bump), governance, design-to-code-check, вкус/restraint/slop-audit, моушн-стек (framer-motion, gsap, threejs-r3f, webgl).
 - `references/ui-artifacts.md` — визуальные артефакты: одностраничные HTML, canvas, темы, бренд-гайды, web-artifacts-builder, algorithmic-art, gif.
+- `references/mobile/ios-swiftui.md` — Swift 6, SwiftUI-архитектура/лейаут/навигация/анимации, Liquid Glass, SwiftData/CoreData, CloudKit, networking, a11y, Swift Testing.
+- `references/mobile/ios-audits.md` — процедуры аудита iOS (Axiom): concurrency, memory, energy, storage, layout/nav, a11y, iap, privacy, crash/perf/test-анализ.
+- `references/mobile/ios-product.md` — App Store/ASO, монетизация, paywall/подписки, приватность и privacy manifests, аналитика, релиз/бета.
+- `references/mobile/kotlin-compose.md` — Kotlin, Android-архитектура, Jetpack Compose, производительность, футганы, тесты.
+- `references/mobile/react-native.md` — RN: архитектура, навигация, списки, анимации, perf, нативные модули, Expo/bare.
+- `references/mobile/flutter.md` — Flutter: проект, состояние, роутинг, тесты, сборка/релиз.
+- `references/mobile/mobile-ui.md` — Apple HIG-ревью и чеклисты мобильного UI/UX.
 - `references/spellbook-ui.md` — app-ui-design, figma-to-code, form-motion, react-best-practices, hooks, css-debug, motion-stack, HUD.
 - `references/unslop-extras.md` — awwwards/refactoring-ui/material-3, anti-slop чеклисты, prototype-to-figma, иконки, типографика/цвет, mobile/uni-app, UX-скиллы.
 - `references/ts-api-ecosystem.md` — API-дизайн/надёжность (idempotency, pagination, versioning, rate-limit, contract-testing), OAuth/CSRF/XSS/headers, Bun, Nuxt 4/TanStack/shadcn/zod, vitest/playwright/mutation, perf/SEO/PWA.
