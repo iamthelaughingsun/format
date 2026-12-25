@@ -89,6 +89,12 @@ fidelity, a11y, performance, correctness.
 - Дизайн, вкус, UI-система → `design-taste.md`, `design-ops.md`,
   `design-principles-extra.md`, `ui-artifacts.md`, `spellbook-ui.md`,
   `unslop-extras.md`, `seo.md`.
+- Дизайн-скиллы для слабых моделей → `references/design/impeccable.md`
+  (команды, PRODUCT/DESIGN.md, детектор 62 правил), `hallmark.md` (50 тем, гейты
+  Floor/Reflex/Finish, browser lint), `emil.md` (движение и микровзаимодействия),
+  `design-sense.md` (направление от субъекта, makeover), `design-engineer.md`
+  (ремесло/метрики), `design-skills-mini.md` (8 мелких репо: anti-slop, reverse-engineer,
+  ai-friendly, premium).
 - Мобильное → `references/mobile/`: `ios-swiftui.md`, `ios-audits.md`,
   `ios-product.md`, `kotlin-compose.md`, `react-native.md`, `flutter.md`,
   `mobile-ui.md`.
