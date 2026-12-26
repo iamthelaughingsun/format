@@ -12,4 +12,4 @@
 
 | Дата | Модель | Среднее SU | Провалы |
 |---|---|---|---|
-| 2026-12-26 | deepseek-v4.1-flash (subagent, only descriptions) | 11/12 Trigger | #2 «скрипт CSV» → не вызван backend (описание сужало до «server-side»); исправлено: добавлены CLI/script/one-off data processing → перепроверка |
+| 2026-12-26 | deepseek-v4.1-flash (subagent, only descriptions) | 11/12 Trigger | #2 «скрипт CSV» → не вызван backend (описание сужало до «server-side»); исправлено: добавлены CLI/script/one-off data processing → ретест: `backend` ✓ (12/12) |
