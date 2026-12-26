@@ -1,6 +1,6 @@
 ---
 name: backend
-description: "Use when writing, changing or fixing backend code — API/endpoint, service, worker, consumer, migration, DB query, background job, deploy config, any server-side Go/Python/Rust change. YAGNI ladder first (smallest complete diff), then language gates. Even if the user only describes the symptom. Not for reviewing a diff (backend-review), UI (frontend) or docs (documentation)."
+description: "Use when writing, changing or fixing backend or server-side code — API/endpoint, service, worker, consumer, migration, DB query, background job, deploy config, CLI tool, script, one-off data processing (CSV/JSON/etc.), any Go/Python/Rust change. YAGNI ladder first (smallest complete diff), then language gates. Even if the user only describes the symptom. Not for reviewing a diff (backend-review), UI (frontend) or docs (documentation)."
 license: MIT
 metadata:
   hermes:
