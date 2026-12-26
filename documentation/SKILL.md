@@ -1,6 +1,6 @@
 ---
 name: documentation
-description: "Use when writing or updating docs — README, setup guide, architecture note, API/CLI docs, docstring, comment, changelog, PR description: accurate, runnable, plain language, no invented features."
+description: "Use when writing or updating docs — README, setup guide, architecture note, API/CLI docs, docstring, comment, changelog, PR description: accurate, runnable, plain language, no invented features. Even if the change only touches code but alters endpoints, options, env or setup steps."
 metadata:
   hermes:
     category: format

@@ -1,6 +1,6 @@
 ---
 name: humanize-text
-description: "Use when editing prose to remove AI-writing tells — «очеловечь», «убери AI», перепиши голосом, перевод EN→RU, lint-режим: three layers (lexicon, rhythm, voice), RU/EN/DE/ZH blacklists, fact-lock."
+description: "Use when editing Russian/English prose to remove AI-writing tells — «очеловечь», «убери AI», «перепиши моим языком», перевод EN→RU, lint-режим — three layers (lexicon, rhythm, voice), blacklists, fact-lock. Even if the user only says «это звучит как нейронка». Not for code, commits or identifiers."
 metadata:
   hermes:
     category: format
@@ -29,7 +29,8 @@ lint-режим («найди AI-tells, не переписывай»). Не т�
 
 1. **Факт-замок.** Числа, даты, имена, цитаты — неизменны. Новую конкретику не
    выдумывать: выдумка хуже канцелярита. Нет числа — спросить или убрать claim.
-2. **Мат в вывод не идёт.** Входной голос может — вывод никогда.
+2. **В выводе — нейтральная лексика.** Мат и матерные цитаты не переносятся даже
+   из входного голоса.
 
 ## Три слоя — чинить все
 

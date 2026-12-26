@@ -1,6 +1,6 @@
 ---
 name: frontend-review
-description: "Use when reviewing a frontend diff or PR: UI states, accessibility, AI-tell UI checks, layout, hydration and security risks, with file:line findings. Even if the user only says «посмотри дифф». "
+description: "Use when reviewing a frontend diff or PR: UI states, accessibility, AI-tell UI checks, layout, hydration and security risks, with file:line findings. Even if the user only says «посмотри дифф» or pastes code without a question. Not for writing the fix (frontend)."
 metadata:
   hermes:
     category: format
@@ -44,6 +44,10 @@ metadata:
 - фиделити к Figma, если макет — контракт; отклонения — явно.
 
 ## AI-tell UI (флагать как WARN, если не требуются дизайном)
+
+В каждом finding — позитивная замена: что использовать вместо (компонент кита,
+токен, иконку системы, семантический тег).
+
 
 - фиолетово-синие градиенты, glow, blobs, particles как дефолт;
 - декоративные badge/пилюли/статус-точки и eyebrow-заголовки без смысла;

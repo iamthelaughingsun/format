@@ -1,6 +1,6 @@
 ---
 name: backend-review
-description: "Use when reviewing a backend diff or PR, or auditing backend security and code quality: evidence-gated findings with file:line, BLOCK/WARN/INFO, security/privacy pass, PR comment loop. Even if the user only says «посмотри дифф». "
+description: "Use when reviewing a backend diff or PR, or auditing backend security and code quality: evidence-gated findings with file:line, BLOCK/WARN/INFO, security/privacy pass, PR comment loop. Even if the user only says «посмотри дифф» or pastes code without a question. Not for writing the fix (backend)."
 metadata:
   hermes:
     category: format

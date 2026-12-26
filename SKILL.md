@@ -1,6 +1,6 @@
 ---
 name: format
-description: "Always-on engineering spine: YAGNI ladder, smallest correct diff, proof over claims, and routing to backend, frontend, backend-review, frontend-review, humanize-text, documentation. Load before any coding, review, docs or editing task, even if the user names no skill."
+description: "Always-on engineering spine for every coding, review, docs or editing task: YAGNI ladder, smallest complete diff, proof over claims, and routing to backend, frontend, backend-review, frontend-review, humanize-text, documentation. Load it even if the user names no skill and even if the task looks trivial."
 metadata:
   hermes:
     category: format
@@ -28,6 +28,19 @@ metadata:
 | Ревью фронтенд-диффа/PR | `frontend-review` |
 | Редактура текста, убрать AI-tells, переписать голосом | `humanize-text` |
 | README, setup-гайд, API/CLI-доки, docstring, changelog, PR-описание | `documentation` |
+
+### Развод пересечений
+
+| Если это… | То скилл |
+|---|---|
+| Наблюдаемая поломка (упало, неверный результат) | `backend` → `references/impulse/systematic-debug/`, не ревью |
+| Ревью диффа/PR | `backend-review` / `frontend-review` |
+| Аудит всего репозитория, «что можно удалить» | `backend-review` → `repo-audit.md`, `lean-review.md` |
+| Зависимости, CVE, supply chain | `backend-review` → `security-tooling.md`, `references/impulse/dependency-audit/` |
+| Мобильный экран (SwiftUI, Compose, RN, Flutter) | `frontend` → `references/mobile/` |
+| Дизайн-скиллы для слабой модели | `frontend` → `references/design/` |
+| README/доки/changelog/PR-описание | `documentation` |
+| Русский текст «звучит как нейронка» | `humanize-text` |
 
 ## Всегда-включённые правила
 
