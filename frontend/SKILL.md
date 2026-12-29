@@ -1,6 +1,6 @@
 ---
 name: frontend
-description: "Use when building or changing frontend UI — component, page, form, dashboard, landing, layout from mockup, theme, animation — or a mobile screen (SwiftUI, Compose, React Native, Flutter): existing UI kit and Figma contract first, anti-AI-UI checks, full state baseline. Even if the user only says «сделай красиво». Not for reviewing a diff (frontend-review)."
+description: "Use when building or changing frontend UI — component, page, form, dashboard, landing, layout from mockup, theme, animation — or a mobile screen (SwiftUI, Compose, React Native): existing UI kit and Figma contract first, anti-AI-UI checks, full state baseline. Even if the user only says «сделай красиво». Not for reviewing a diff (frontend-review)."
 license: MIT
 metadata:
   hermes:
