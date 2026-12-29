@@ -125,6 +125,14 @@ git clone --depth 1 https://github.com/zhaoxuya520/reverse-skill.git reverse-ski
 | `security/cybersecurity-skills` | briiirussell/cybersecurity-skills | 42 | не влито |
 | `security/reverse-skill` | zhaoxuya520/reverse-skill | 89 | не влито |
 
+### Mobile
+
+| Путь | Upstream | Скиллов | Статус |
+|---|---|---|---|
+| `mobile/kevmoo-dash_skills` | kevmoo/dash_skills | 12 | влито в `flutter` (Apache-2.0) |
+| `mobile/MADTeacher-mad-agents-skills` | MADTeacher/mad-agents-skills | 11 | влито в `flutter` (MIT) |
+| `mobile/evanca-flutter-ai-rules` | evanca/flutter-ai-rules | 36 | влито в `flutter` (MIT) |
+
 ## Правила библиотеки
 
 - Клоны не коммитятся в format: только этот список.
@@ -140,3 +148,6 @@ git clone --depth 1 https://github.com/zhaoxuya520/reverse-skill.git reverse-ski
 - `andypitcher/ponytail-sec` — security-diff-pass, security-audit+triage, container-hardening.
 - `Djarvur/go-ultimate` — go-policy, go-architecture, go-production-testing, go-mcp-agents.
 - Скипнуты: `neondatabase/agent-skills` (вендор Neon), `Djarvur/go-ultimate` дубли (ponytail/pr-simplify/test-audit/technical-documentation), orchestkit harness-скиллы.
+- `kevmoo/dash_skills` (12 скиллов, Apache-2.0) — dart-best-practices, dart-modern-features, dart-seal-type-hierarchies, dart-test-fundamentals влиты в `flutter/references/{dart,testing}.md`; doc-validation/long-lines/matcher/multiline-strings/package-maintenance/coverage/discover/profile — скип (узкие/линтер).
+- `MADTeacher/mad-agents-skills` (11 скиллов, MIT) — flutter-architecture, flutter-networking, flutter-navigation, flutter-testing, flutter-adaptive-ui, flutter-animations влиты в `flutter/references/`; drift/duit/bdui/i18n/agents-md-generator — скип (вне скоупа).
+- `evanca/flutter-ai-rules` (36 скиллов, MIT) — flutter-best-practices, flutter-errors, riverpod, flutter-change-notifier, accessibility, code-review, flutter-pre-caching влиты в `flutter/references/` (старый диджест `frontend/references/mobile/flutter.md` удалён); 15 Firebase-скиллов, bloc/provider/mockito/mocktail/patrol отдельными файлами, effective-dart/dart-3-updates (дубли dash_skills), inclusive-design — скип.

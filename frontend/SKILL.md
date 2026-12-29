@@ -115,8 +115,9 @@ fidelity, a11y, performance, correctness.
   (ремесло/метрики), `design-skills-mini.md` (8 мелких репо: anti-slop, reverse-engineer,
   ai-friendly, premium).
 - Мобильное → `references/mobile/`: `ios-swiftui.md`, `ios-audits.md`,
-  `ios-product.md`, `kotlin-compose.md`, `react-native.md`, `flutter.md`,
-  `mobile-ui.md`.
+  `ios-product.md`, `kotlin-compose.md`, `react-native.md`, `mobile-ui.md`.
+- Flutter/Dart — отдельный скилл `flutter` (архитектура, состояние, сеть,
+  навигация, адаптив, анимации, тесты, Dart, ревью).
 - impulse-справочники → `references/impulse/frontend/` (`components`,
   `composables`, `pinia`, `design-contract`, `registers`, `preflight`, `tokens`,
   `typography*`, `content`, `forms`, `motion*`, `gsap-*`, `images*`,

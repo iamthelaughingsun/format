@@ -7,7 +7,7 @@ Exit code 1 if any FAIL-level finding.
 import os, re, sys, json, hashlib, collections
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-SKILLS = ["backend", "backend-review", "frontend", "frontend-review", "humanize-text", "documentation"]
+SKILLS = ["backend", "backend-review", "frontend", "frontend-review", "flutter", "humanize-text", "documentation"]
 LIMITS = {"skill_lines": 500, "skill_chars": 12000, "desc_chars": 1024}
 
 

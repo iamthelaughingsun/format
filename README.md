@@ -5,7 +5,7 @@ Hermes, Claude Code, OpenCode, Gemini CLI and Antigravity.
 
 ## Contents
 
-Root: always-on `SKILL.md` (format) + six skills. No other root-level skills.
+Root: always-on `SKILL.md` (format) + seven skills. No other root-level skills.
 
 - `SKILL.md` — always-on spine: laziness ladder, verification, skill routing
 - `backend/SKILL.md` — backend work: laziness ladder, Go/Python/Rust profiles
@@ -17,6 +17,8 @@ Root: always-on `SKILL.md` (format) + six skills. No other root-level skills.
   - `references/process.md`, `mechanical-checks.md`, `verification.md`, `security-review.md`, `pr-loop.md`
 - `frontend-review/SKILL.md` — frontend diff/PR review, a11y, AI-tell UI
   - `references/process.md`, `mechanical-checks.md`, `verification.md`, `frontend-rules.md`, `security-review.md`
+- `flutter/SKILL.md` — Flutter/Dart: архитектура, состояние, сеть, навигация, адаптив, тесты, ревью
+  - `references/` (композит из mad-agents-skills, dash_skills, flutter-ai-rules)
 - `humanize-text/SKILL.md` — prose humanizing
   - `references/*.md` (humanizing), `scripts/gigacheck.sh`
 - `documentation/SKILL.md` — docs accuracy and plain language

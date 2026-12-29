@@ -1,6 +1,6 @@
 ---
 name: format
-description: "Always-on engineering spine for every coding, review, docs or editing task: YAGNI ladder, smallest complete diff, proof over claims, and routing to backend, frontend, backend-review, frontend-review, humanize-text, documentation. Load it even if the user names no skill and even if the task looks trivial."
+description: "Always-on engineering spine for every coding, review, docs or editing task: YAGNI ladder, smallest complete diff, proof over claims, and routing to backend, frontend, flutter, backend-review, frontend-review, humanize-text, documentation. Load it even if the user names no skill and even if the task looks trivial."
 metadata:
   hermes:
     category: format
@@ -31,6 +31,7 @@ metadata:
 |---|---|
 | Пишу/меняю серверный код, миграцию, воркер, запрос, деплой-конфиг | `backend` |
 | Пишу/меняю UI: компонент, страницу, форму, вёрстку, мобильный экран | `frontend` |
+| Пишу/меняю Flutter/Dart-приложение (десктоп, мобилка), ревью Flutter-диффа | `flutter` |
 | Ревью бэкенд-диффа/PR | `backend-review` |
 | Ревью фронтенд-диффа/PR | `frontend-review` |
 | Редактура текста, убрать AI-tells, переписать голосом | `humanize-text` |
@@ -44,7 +45,9 @@ metadata:
 | Ревью диффа/PR | `backend-review` / `frontend-review` |
 | Аудит всего репозитория, «что можно удалить» | `backend-review` → `repo-audit.md`, `lean-review.md` |
 | Зависимости, CVE, supply chain | `backend-review` → `security-tooling.md`, `references/impulse/dependency-audit/` |
-| Мобильный экран (SwiftUI, Compose, RN, Flutter) | `frontend` → `references/mobile/` |
+| Нативный мобильный экран (SwiftUI, Compose, RN) | `frontend` → `references/mobile/` |
+| Flutter/Dart: виджет, состояние, go_router, сеть, тесты, Dart | `flutter` → его `references/` |
+| Ревью Flutter/Dart-диффа | `flutter` → его `review.md` (+ `frontend-review`) |
 | Дизайн-скиллы для слабой модели | `frontend` → `references/design/` |
 | README/доки/changelog/PR-описание | `documentation` |
 | Русский текст «звучит как нейронка» | `humanize-text` |
@@ -83,7 +86,7 @@ metadata:
 ## Технологические профили
 
 - Backend: Go, Rust, async-only Python (3.15); Node.js только для сквозного TS.
-- Frontend: React, Vue, Nuxt; мобильное — SwiftUI, Kotlin/Compose, React Native, Flutter.
+- Frontend: React, Vue, Nuxt; мобильное — SwiftUI, Kotlin/Compose, React Native; Flutter (десктоп/мобилка) — скилл `flutter`.
 - UI: существующие UI-kits и импорт из Figma; не handcrafted-компоненты по умолчанию.
 
 ## Структура скиллсета
@@ -92,6 +95,7 @@ metadata:
 SKILL.md            # этот мета-скилл
 backend/            # SKILL.md + references/ (+ references/impulse/*)
 frontend/           # SKILL.md + references/ (+ references/mobile/*, references/impulse/*)
+flutter/            # SKILL.md + references/ (Flutter/Dart-композит)
 backend-review/     # SKILL.md + references/ (+ references/impulse/review/*)
 frontend-review/    # SKILL.md + references/
 humanize-text/      # SKILL.md + references/ + scripts/gigacheck.sh
@@ -99,7 +103,7 @@ documentation/      # SKILL.md + references/ (+ references/impulse/*)
 references/         # hardening.md — правила написания скиллов
 ```
 
-Корень — только эти шесть скиллов плюс этот мета-скилл. Новые скиллы в корне не
+Корень — только эти семь скиллов плюс этот мета-скилл. Новые скиллы в корне не
 добавлять без отдельного решения.
 
 ## Границы
